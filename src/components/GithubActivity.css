@@ -1,5 +1,5 @@
 .github-activity {
-  background-color: var(--barca-bg);
+  background-color: var(--bg-page);
 }
 
 /* Stats Row */
@@ -15,19 +15,20 @@
   align-items: center;
   gap: 16px;
   padding: 16px 20px;
-  background-color: var(--barca-white);
-  border: 2px solid var(--border-subtle);
-  border-left: 4px solid var(--barca-blue);
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid #000000;
   border-radius: var(--radius-sm);
+  box-shadow: none !important;
   transition: border-color var(--transition-fast);
 }
 
 .gh-stat-card:hover {
-  border-color: var(--barca-blue);
+  border-color: #000000;
 }
 
-.gh-stat-card:first-child {
-  border-left-color: var(--barca-red);
+.gh-stat-card:nth-child(2) {
+  border-left-color: #000000;
 }
 
 .stat-icon {
@@ -39,24 +40,15 @@
   justify-content: center;
   font-size: 1.2rem;
   flex-shrink: 0;
-}
-
-.stat-icon.green,
-.stat-icon.blue {
-  background-color: var(--barca-blue-subtle);
-  color: var(--barca-blue);
-}
-
-.stat-icon.orange {
-  background-color: var(--barca-red-subtle);
-  color: var(--barca-red);
+  background-color: var(--bg-surface-alt);
+  color: #000000;
 }
 
 .stat-number {
   display: block;
   font-size: 1.35rem;
   font-weight: 800;
-  color: var(--barca-blue);
+  color: var(--black-primary);
   line-height: 1.2;
 }
 
@@ -68,12 +60,13 @@
 
 /* Calendar Card */
 .gh-calendar-card {
-  background-color: var(--barca-white);
-  border: 2px solid var(--border-subtle);
-  border-top: 4px solid var(--barca-blue);
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid #000000;
   border-radius: var(--radius-sm);
-  padding: 20px;
+  padding: 22px;
   margin-bottom: 24px;
+  box-shadow: none !important;
 }
 
 .gh-calendar-header {
@@ -91,16 +84,25 @@
   gap: 8px;
   font-weight: 800;
   font-size: 0.95rem;
-  color: var(--barca-blue);
+  color: var(--black-primary);
+}
+
+.gh-calendar-title svg {
+  color: #000000;
 }
 
 .gh-view-profile-link {
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--barca-red);
+  color: #000000;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.gh-view-profile-link:hover {
+  text-decoration: underline;
 }
 
 .gh-graph-container {
@@ -142,10 +144,10 @@
 }
 
 .legend-box.level-0 { background-color: var(--border-subtle); }
-.legend-box.level-1 { background-color: #93c5fd; }
-.legend-box.level-2 { background-color: #3b82f6; }
-.legend-box.level-3 { background-color: var(--barca-blue); }
-.legend-box.level-4 { background-color: var(--barca-red); }
+.legend-box.level-1 { background-color: #d4d4d8; }
+.legend-box.level-2 { background-color: #a1a1aa; }
+.legend-box.level-3 { background-color: #52525b; }
+.legend-box.level-4 { background-color: #000000; }
 
 /* Grid Activity & Widgets */
 .gh-activity-grid {
@@ -155,20 +157,25 @@
 }
 
 .gh-widget-card {
-  background-color: var(--barca-white);
-  border: 2px solid var(--border-subtle);
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: 20px;
   margin-bottom: 20px;
+  box-shadow: none !important;
 }
 
 .widget-title {
   font-size: 0.95rem;
   font-weight: 800;
-  color: var(--barca-blue);
+  color: var(--black-primary);
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.widget-title svg {
+  color: #000000;
 }
 
 .widget-header-row {
@@ -186,10 +193,11 @@
   justify-content: center;
   padding: 2px 8px;
   border-radius: var(--radius-sm);
-  background-color: var(--barca-blue);
+  background-color: #000000;
   color: #ffffff;
   font-weight: 800;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
+  box-shadow: none !important;
 }
 
 /* Native Stats Styling */
@@ -204,13 +212,19 @@
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  background-color: var(--barca-surface-alt);
+  background-color: var(--bg-surface-alt);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.native-stat-item:hover {
+  background-color: #ebebee;
+  border-color: #000000;
 }
 
 .native-stat-icon {
-  color: var(--barca-red);
+  color: #000000;
   font-size: 0.9rem;
   margin-right: 8px;
 }
@@ -225,7 +239,7 @@
 .native-stat-val {
   font-size: 0.86rem;
   font-weight: 800;
-  color: var(--barca-blue);
+  color: var(--black-primary);
 }
 
 /* Native Languages Styling */
@@ -263,7 +277,7 @@
 }
 
 .lang-name {
-  color: var(--text-primary);
+  color: var(--black-primary);
   font-weight: 700;
 }
 
@@ -292,23 +306,24 @@
 .timeline-header h3 {
   font-size: 0.95rem;
   font-weight: 800;
-  color: var(--barca-blue);
+  color: var(--black-primary);
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
+.timeline-header h3 svg {
+  color: #000000;
+}
+
 .live-badge {
-  background-color: var(--barca-red);
+  background-color: #000000;
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 800;
   padding: 2px 8px;
   border-radius: var(--radius-sm);
-}
-
-.spin-icon {
-  animation: spin 3s linear infinite;
+  box-shadow: none !important;
 }
 
 .gh-timeline-list {
@@ -316,7 +331,7 @@
   flex-direction: column;
   gap: 14px;
   position: relative;
-  padding-left: 12px;
+  padding-left: 14px;
 }
 
 .gh-timeline-list::before {
@@ -336,12 +351,12 @@
 
 .timeline-dot {
   position: absolute;
-  left: -12px;
+  left: -14px;
   top: 6px;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--barca-blue);
+  background-color: #000000;
 }
 
 .timeline-item-top {
@@ -356,7 +371,12 @@
 .repo-name-link {
   font-size: 0.82rem;
   font-weight: 800;
-  color: var(--barca-blue);
+  color: var(--black-primary);
+  transition: all var(--transition-fast);
+}
+
+.repo-name-link:hover {
+  text-decoration: underline;
 }
 
 .timeline-date {
@@ -368,13 +388,13 @@
 .timeline-item-title {
   font-size: 0.84rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--black-primary);
 }
 
 .timeline-item-desc {
   font-size: 0.78rem;
   color: var(--text-secondary);
-  background-color: var(--barca-surface-alt);
+  background-color: var(--bg-surface-alt);
   padding: 5px 8px;
   border-radius: var(--radius-sm);
   margin-top: 4px;
@@ -385,7 +405,7 @@
 @media (max-width: 900px) {
   .gh-activity-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 18px;
   }
 }
 
@@ -395,7 +415,7 @@
     gap: 10px;
   }
   .gh-calendar-card {
-    padding: 14px 10px;
+    padding: 16px 12px;
   }
   .lang-list-grid {
     grid-template-columns: 1fr;

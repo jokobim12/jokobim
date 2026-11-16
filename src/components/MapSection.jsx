@@ -75,7 +75,6 @@ function MapSection() {
                                 <div className="map-pin-icon">
                                     <FaMapMarkerAlt />
                                 </div>
-                                <div className="map-pin-pulse"></div>
 
                                 {popupOpen && (
                                     <div className="map-popup" onClick={(e) => e.stopPropagation()}>

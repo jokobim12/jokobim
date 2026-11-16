@@ -1,5 +1,5 @@
 .contact {
-  background-color: var(--barca-bg);
+  background-color: var(--bg-page);
 }
 
 .contact-content {
@@ -11,35 +11,36 @@
 
 /* Left Info */
 .contact-info {
-  background-color: var(--barca-white);
-  border: 2px solid var(--border-subtle);
-  border-top: 4px solid var(--barca-blue);
-  border-radius: var(--radius-sm);
-  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--red-primary);
+  border-radius: var(--radius-md);
+  padding: 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  box-shadow: none !important;
 }
 
 .contact-info-heading {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 800;
-  color: var(--barca-blue);
+  color: var(--black-primary);
   margin-bottom: 10px;
 }
 
 .contact-info-intro {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 22px;
+  line-height: 1.65;
+  margin-bottom: 24px;
 }
 
 .contact-details {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .contact-detail-item {
@@ -48,44 +49,45 @@
   gap: 14px;
   padding: 12px 16px;
   border-radius: var(--radius-sm);
-  background-color: var(--barca-surface-alt);
+  background-color: var(--bg-surface-alt);
   border: 1px solid var(--border-subtle);
   transition: all var(--transition-fast);
+  box-shadow: none !important;
 }
 
 .contact-detail-item:hover {
-  border-color: var(--barca-blue);
-  background-color: var(--barca-blue-subtle);
+  border-color: var(--red-border);
+  background-color: var(--red-subtle);
 }
 
 .contact-detail-icon {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-sm);
-  background-color: var(--barca-blue-subtle);
-  border: 1px solid var(--barca-blue);
-  color: var(--barca-blue);
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  color: var(--black-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   flex-shrink: 0;
 }
 
 .contact-detail-icon.wa {
-  background-color: var(--barca-red-subtle);
-  border-color: var(--barca-red);
-  color: var(--barca-red);
+  background-color: var(--red-subtle);
+  border-color: var(--red-border);
+  color: var(--red-primary);
 }
 
 .contact-detail-icon.loc {
-  background-color: var(--barca-blue-subtle);
-  border-color: var(--barca-blue);
-  color: var(--barca-blue);
+  background-color: var(--bg-surface-alt);
+  border-color: var(--border-subtle);
+  color: var(--black-primary);
 }
 
 .contact-detail-text h4 {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-family: var(--font-mono);
   color: var(--text-tertiary);
   text-transform: uppercase;
@@ -95,9 +97,9 @@
 }
 
 .contact-detail-text p {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  color: var(--barca-blue);
+  color: var(--black-primary);
   margin-bottom: 0;
 }
 
@@ -107,27 +109,28 @@
   gap: 8px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
-  background-color: var(--barca-red-subtle);
-  border: 1px solid var(--barca-red);
-  font-size: 0.8rem;
+  background-color: var(--red-subtle);
+  border: 1px solid var(--red-border);
+  font-size: 0.82rem;
   font-weight: 700;
-  color: var(--barca-red);
+  color: var(--red-primary);
 }
 
 .avail-pulse {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: var(--barca-red);
+  background-color: var(--red-primary);
 }
 
 /* Right Form */
 .contact-form-wrapper {
-  background-color: var(--barca-white);
-  border: 2px solid var(--border-subtle);
-  border-top: 4px solid var(--barca-red);
-  border-radius: var(--radius-sm);
-  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--black-primary);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: none !important;
 }
 
 .contact-form {
@@ -143,22 +146,23 @@
 }
 
 .form-group label {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  color: var(--barca-blue);
+  color: var(--black-primary);
 }
 
 .form-group input,
 .form-group textarea {
   width: 100%;
-  padding: 10px 14px;
+  padding: 11px 14px;
   border-radius: var(--radius-sm);
-  background-color: var(--barca-surface-alt);
+  background-color: var(--bg-surface-alt);
   border: 1px solid var(--border-subtle);
-  color: var(--text-primary);
+  color: var(--black-primary);
   font-family: var(--font-sans);
   font-size: 0.9rem;
   transition: all var(--transition-fast);
+  box-shadow: none !important;
 }
 
 .form-group input::placeholder,
@@ -169,8 +173,8 @@
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: var(--barca-blue);
-  background-color: var(--barca-white);
+  border-color: var(--red-primary);
+  background-color: #ffffff;
 }
 
 .form-group textarea {
@@ -186,14 +190,16 @@
 }
 
 .btn-wa {
-  background-color: var(--barca-red);
-  color: #ffffff;
-  border: 2px solid var(--barca-red);
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1.5px solid #000000 !important;
+  box-shadow: none !important;
 }
 
 .btn-wa:hover {
-  background-color: var(--barca-red-dark);
-  border-color: var(--barca-red-dark);
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
 }
 
 @media (max-width: 850px) {
@@ -204,7 +210,7 @@
 
   .contact-info,
   .contact-form-wrapper {
-    padding: 18px;
+    padding: 20px;
   }
 
   .contact-form-actions .btn {

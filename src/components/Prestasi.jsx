@@ -19,7 +19,7 @@ const achievements = [
     year: '2026',
     desc: 'Lolos sebagai Finalis Kejuaraan Nasional Mahasiswa Bidang Informatika dan Komputer (KMIPN) melalui karya game simulasi perkuliahan orisinal "Niskala Masa" oleh Tim Soto Banjar Politala.',
     icon: <FaTrophy />,
-    badgeColor: 'var(--accent-amber)',
+    badgeColor: '#000000',
     image: '/KMIPN.png',
   },
   {
@@ -31,7 +31,7 @@ const achievements = [
     year: '2025',
     desc: 'Dianugerahi penghargaan proyek terbaik berkat dedikasi, kualitas arsitektur kode, dan implementasi sistem software handal di lingkungan Teaching Factory IT Politala.',
     icon: <FaMedal />,
-    badgeColor: 'var(--accent-primary)',
+    badgeColor: '#000000',
     image: '/Best Project.png',
   },
   {
@@ -43,7 +43,7 @@ const achievements = [
     year: '2025',
     desc: 'Memperoleh sertifikat kompetensi resmi profesi Junior Web Developer yang membuktikan kecakapan standar industri dalam pemrograman web, basis data, dan implementasi aplikasi.',
     icon: <FaCertificate />,
-    badgeColor: 'var(--accent-emerald)',
+    badgeColor: '#000000',
     image: '/JWD.jpg',
   },
 ];

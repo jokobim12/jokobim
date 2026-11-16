@@ -1,7 +1,7 @@
 .portfolio {
-  background-color: var(--barca-white);
-  border-top: 2px solid var(--border-subtle);
-  border-bottom: 2px solid var(--border-subtle);
+  background-color: #ffffff;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .portfolio-top-bar {
@@ -9,7 +9,7 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 20px;
-  margin-bottom: 32px;
+  margin-bottom: 36px;
   flex-wrap: wrap;
 }
 
@@ -17,7 +17,7 @@
 .portfolio-filters {
   display: flex;
   gap: 6px;
-  background-color: var(--barca-surface-alt);
+  background-color: var(--bg-surface-alt);
   padding: 4px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
@@ -28,7 +28,7 @@
   padding: 6px 14px;
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--text-secondary);
+  color: var(--black-muted);
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
   background: transparent;
@@ -36,12 +36,14 @@
 }
 
 .filter-btn:hover {
-  color: var(--barca-blue);
+  color: #000000;
+  background-color: #ffffff;
 }
 
 .filter-btn.active {
-  background-color: var(--barca-blue);
+  background-color: #000000;
   color: #ffffff;
+  box-shadow: none !important;
 }
 
 /* Grid */
@@ -51,31 +53,31 @@
   gap: 24px;
 }
 
-/* Card (Solid, No Shadow) */
+/* Card */
 .project-card {
   display: flex;
   flex-direction: column;
-  background-color: var(--barca-white);
-  border: 2px solid var(--border-subtle);
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   overflow: hidden;
+  box-shadow: none !important;
   transition: border-color var(--transition-fast);
 }
 
 .project-card:hover {
-  border-color: var(--barca-blue);
+  border-color: #000000;
 }
 
 .project-card.featured {
-  border-color: var(--barca-blue);
-  border-top: 4px solid var(--barca-red);
+  border-top: 4px solid #000000;
 }
 
 /* Image */
 .project-image-box {
   position: relative;
   width: 100%;
-  height: 200px;
+  height: 205px;
   background-color: #0f172a;
   overflow: hidden;
 }
@@ -93,14 +95,15 @@
   right: 10px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   padding: 3px 10px;
-  background-color: var(--barca-red);
+  background-color: #000000;
   border: 1px solid #ffffff;
   border-radius: var(--radius-sm);
   font-size: 0.72rem;
   font-weight: 800;
   color: #ffffff;
+  box-shadow: none !important;
 }
 
 .badge-ic {
@@ -120,15 +123,15 @@
 }
 
 .project-title {
-  font-size: 1.18rem;
+  font-size: 1.2rem;
   font-weight: 800;
-  color: var(--barca-blue);
+  color: var(--black-primary);
   line-height: 1.25;
 }
 
 .project-subtitle {
-  font-size: 0.78rem;
-  color: var(--barca-red);
+  font-size: 0.8rem;
+  color: var(--black-light);
   font-weight: 700;
   display: block;
   margin-top: 2px;
@@ -156,9 +159,16 @@
   font-weight: 700;
   padding: 3px 8px;
   border-radius: var(--radius-sm);
-  background-color: var(--barca-surface-alt);
+  background-color: var(--bg-surface-alt);
   border: 1px solid var(--border-subtle);
-  color: var(--barca-blue);
+  color: var(--black-primary);
+  transition: all var(--transition-fast);
+}
+
+.tech-tag:hover {
+  background-color: #000000;
+  border-color: #000000;
+  color: #ffffff;
 }
 
 /* Footer */
@@ -185,8 +195,8 @@
   gap: 4px;
 }
 
-.star-ic { color: var(--barca-red); }
-.fork-ic { color: var(--barca-blue); }
+.star-ic { color: #71717a; }
+.fork-ic { color: #000000; }
 
 .project-links {
   display: flex;
@@ -203,26 +213,28 @@
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
   text-decoration: none;
+  box-shadow: none !important;
 }
 
 .btn-action.demo {
-  background-color: var(--barca-red);
+  background-color: #000000;
   color: #ffffff;
-  border: 1px solid var(--barca-red);
+  border: 1px solid #000000;
 }
 
 .btn-action.demo:hover {
-  background-color: var(--barca-red-dark);
+  background-color: #27272a;
 }
 
 .btn-action.gh {
-  background-color: var(--barca-white);
-  color: var(--barca-blue);
-  border: 1px solid var(--barca-blue);
+  background-color: #ffffff;
+  color: var(--black-primary);
+  border: 1px solid var(--border-subtle);
 }
 
 .btn-action.gh:hover {
-  background-color: var(--barca-blue-subtle);
+  background-color: var(--bg-surface-alt);
+  border-color: #000000;
 }
 
 @media (max-width: 768px) {

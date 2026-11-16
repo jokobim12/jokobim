@@ -3,10 +3,10 @@ import { FaGithub, FaCodeBranch, FaFolderOpen, FaFire, FaCalendarAlt, FaSync, Fa
 import './GithubActivity.css';
 
 const topLanguages = [
-    { name: 'PHP / Laravel', percent: 42.5, color: '#004d98' },
-    { name: 'JavaScript / React', percent: 35.0, color: '#a50044' },
-    { name: 'HTML & CSS', percent: 15.0, color: '#002d62' },
-    { name: 'SQL / Others', percent: 7.5, color: '#7a0032' },
+    { name: 'PHP / Laravel', percent: 42.5, color: '#000000' },
+    { name: 'JavaScript / React', percent: 35.0, color: '#3f3f46' },
+    { name: 'HTML & CSS', percent: 15.0, color: '#71717a' },
+    { name: 'SQL / Others', percent: 7.5, color: '#a1a1aa' },
 ];
 
 function GithubActivity() {
@@ -116,7 +116,7 @@ function GithubActivity() {
         });
     };
 
-    const chartColor = '004d98';
+    const chartColor = '000000';
 
     return (
         <section className="github-activity section" id="activity">
@@ -271,7 +271,7 @@ function GithubActivity() {
                         <div className="gh-widget-card timeline-card">
                             <div className="timeline-header">
                                 <h3><FaCodeBranch /> Recent Commit Activity</h3>
-                                <span className="badge live-badge"><FaSync className="spin-icon" /> Live</span>
+                                <span className="badge live-badge">Live Feed</span>
                             </div>
 
                             {loading ? (

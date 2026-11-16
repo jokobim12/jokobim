@@ -97,10 +97,17 @@
       ]
     }
     </script>
+    <style>
+      body {
+        margin: 0;
+        background-color: #ffffff;
+      }
+    </style>
   </head>
   <body>
-    <div id="root">
-      <!-- Fallback Teks Statis untuk Google AI Crawler & Indexing (Akan ditimpa secara otomatis saat React aktif) -->
+    <div id="root"></div>
+    <!-- Fallback Teks Statis untuk Web Crawler & SEO tanpa JavaScript -->
+    <noscript>
       <header>
         <h1>Joko Bimantaro (Jokobim)</h1>
         <p>Mahasiswa TI Politala, pengembang bahasa pemrograman Banjar Script, developer Game Niskala Masa, dan Full-Stack Web Developer.</p>
@@ -121,12 +128,6 @@
           </ul>
         </section>
       </main>
-    </div>
-    <noscript>
-      <article>
-        <h1>Joko Bimantaro (Jokobim)</h1>
-        <p>Portofolio resmi Joko Bimantaro (Jokobim) - Mahasiswa TI Politala, pengembang bahasa pemrograman Banjar Script, developer Game Niskala Masa, dan Full-Stack Web Developer.</p>
-      </article>
     </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>

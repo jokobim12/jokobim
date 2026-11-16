@@ -1,5 +1,5 @@
 .prestasi {
-  background-color: var(--barca-bg);
+  background-color: var(--bg-page);
 }
 
 .prestasi-grid {
@@ -11,27 +11,28 @@
 .accolade-card {
   display: flex;
   flex-direction: column;
-  background-color: var(--barca-white);
-  border: 2px solid var(--border-subtle);
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   overflow: hidden;
+  box-shadow: none !important;
   transition: border-color var(--transition-fast);
 }
 
 .accolade-card:hover {
-  border-color: var(--barca-blue);
+  border-color: #000000;
 }
 
 .accolade-card:first-child {
-  border-top: 4px solid var(--barca-red);
+  border-top: 4px solid #000000;
 }
 
 /* Thumbnail */
 .accolade-thumb-box {
   position: relative;
   width: 100%;
-  height: 200px;
-  background-color: #0f172a;
+  height: 210px;
+  background-color: #09090b;
   overflow: hidden;
   cursor: pointer;
 }
@@ -46,7 +47,7 @@
 .accolade-thumb-overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 77, 152, 0.7);
+  background-color: rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -61,14 +62,15 @@
 .zoom-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
+  gap: 8px;
+  padding: 8px 18px;
   border-radius: var(--radius-sm);
-  background-color: var(--barca-red);
+  background-color: #000000;
   border: 1px solid #ffffff;
   color: #ffffff;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 800;
+  box-shadow: none !important;
 }
 
 .accolade-year-chip {
@@ -77,11 +79,12 @@
   right: 10px;
   padding: 3px 8px;
   border-radius: var(--radius-sm);
-  background-color: var(--barca-blue);
+  background-color: #000000;
   border: 1px solid #ffffff;
   color: #ffffff;
   font-size: 0.74rem;
   font-weight: 800;
+  box-shadow: none !important;
 }
 
 /* Card Body */
@@ -104,12 +107,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-sm);
-  background-color: var(--barca-surface-alt);
+  background-color: var(--bg-surface-alt);
   border: 1px solid var(--border-subtle);
-  color: var(--barca-red) !important;
+  color: #000000 !important;
   flex-shrink: 0;
 }
 
@@ -123,7 +126,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--barca-red);
+  color: var(--black-muted);
 }
 
 .accolade-organizer {
@@ -135,14 +138,14 @@
 .accolade-title {
   font-size: 1.2rem;
   font-weight: 800;
-  color: var(--barca-blue);
+  color: var(--black-primary);
   line-height: 1.25;
   margin-bottom: 4px;
 }
 
 .accolade-sub {
   font-size: 0.84rem;
-  color: var(--barca-red);
+  color: var(--black-muted);
   font-weight: 700;
   margin-bottom: 10px;
 }
@@ -169,19 +172,19 @@
   gap: 6px;
   font-size: 0.76rem;
   font-weight: 800;
-  color: var(--barca-blue);
+  color: var(--black-primary);
 }
 
 .verified-ic {
   font-size: 0.82rem;
-  color: var(--barca-red);
+  color: var(--black-primary);
 }
 
 /* Lightbox Modal */
 .lightbox-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(10, 22, 40, 0.85);
+  background-color: rgba(0, 0, 0, 0.85);
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -190,8 +193,8 @@
 }
 
 .lightbox-modal {
-  background-color: var(--barca-white);
-  border: 3px solid var(--barca-blue);
+  background-color: #ffffff;
+  border: 1px solid #000000;
   border-radius: var(--radius-sm);
   max-width: 850px;
   width: 100%;
@@ -199,6 +202,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  box-shadow: none !important;
 }
 
 .lightbox-header {
@@ -206,8 +210,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 18px;
-  border-bottom: 2px solid var(--barca-red);
-  background-color: var(--barca-blue);
+  border-bottom: 1px solid #000000;
+  background-color: #000000;
   color: #ffffff;
 }
 
@@ -224,8 +228,8 @@
   width: 32px;
   height: 32px;
   border-radius: var(--radius-sm);
-  color: #ffffff;
-  background-color: var(--barca-red);
+  color: #000000;
+  background-color: #ffffff;
   cursor: pointer;
   font-size: 1rem;
 }
@@ -236,7 +240,7 @@
   align-items: center;
   justify-content: center;
   overflow: auto;
-  background-color: #0b1526;
+  background-color: #000000;
 }
 
 .lightbox-img {

@@ -1,7 +1,7 @@
 .map-section {
-  background-color: var(--barca-white);
-  border-top: 2px solid var(--border-subtle);
-  border-bottom: 2px solid var(--border-subtle);
+  background-color: #ffffff;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .map-content {
@@ -12,20 +12,21 @@
 }
 
 .map-info {
-  background-color: var(--barca-surface-alt);
-  border: 2px solid var(--border-subtle);
-  border-left: 4px solid var(--barca-blue);
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid #000000;
   border-radius: var(--radius-sm);
   padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  box-shadow: none !important;
 }
 
 .map-info-title {
   font-size: 1.2rem;
   font-weight: 800;
-  color: var(--barca-blue);
+  color: var(--black-primary);
   margin-bottom: 10px;
 }
 
@@ -41,9 +42,9 @@
   align-items: flex-start;
   gap: 12px;
   padding: 14px;
-  background-color: var(--barca-white);
+  background-color: #ffffff;
   border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--barca-red);
+  border-left: 3px solid #000000;
   border-radius: var(--radius-sm);
   margin-bottom: 20px;
 }
@@ -52,8 +53,8 @@
   width: 34px;
   height: 34px;
   border-radius: var(--radius-sm);
-  background-color: var(--barca-red-subtle);
-  color: var(--barca-red);
+  background-color: var(--bg-surface-alt);
+  color: #000000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -69,7 +70,7 @@
 }
 
 .map-address-text strong {
-  color: var(--barca-blue);
+  color: var(--black-primary);
   font-weight: 800;
 }
 
@@ -94,26 +95,28 @@
   font-weight: 700;
   transition: all var(--transition-fast);
   text-decoration: none;
+  box-shadow: none !important;
 }
 
 .map-btn-primary {
-  background-color: var(--barca-blue);
+  background-color: #000000;
   color: #ffffff;
-  border: 1px solid var(--barca-blue);
+  border: 1px solid #000000;
 }
 
 .map-btn-primary:hover {
-  background-color: var(--barca-blue-dark);
+  background-color: #27272a;
 }
 
 .map-btn-secondary {
-  background-color: var(--barca-white);
-  color: var(--barca-blue);
-  border: 1px solid var(--barca-blue);
+  background-color: #ffffff;
+  color: var(--black-primary);
+  border: 1px solid var(--border-subtle);
 }
 
 .map-btn-secondary:hover {
-  background-color: var(--barca-blue-subtle);
+  background-color: var(--bg-surface-alt);
+  border-color: #000000;
 }
 
 /* Map Embed */
@@ -129,8 +132,9 @@
   min-height: 340px;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  border: 2px solid var(--barca-blue);
-  background-color: var(--barca-white);
+  border: 1px solid var(--border-subtle);
+  background-color: #ffffff;
+  box-shadow: none !important;
 }
 
 .map-embed iframe {
@@ -152,30 +156,31 @@
 }
 
 .map-pin-icon {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background-color: var(--barca-red);
+  background-color: #000000;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   border: 2px solid #ffffff;
 }
 
 .map-popup {
   position: absolute;
-  bottom: 50px;
+  bottom: 48px;
   left: 50%;
   transform: translateX(-50%);
-  width: 260px;
-  background-color: var(--barca-white);
-  border: 2px solid var(--barca-blue);
-  border-top: 4px solid var(--barca-red);
+  width: 250px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid #000000;
   border-radius: var(--radius-sm);
   padding: 14px;
   z-index: 20;
+  box-shadow: none !important;
 }
 
 .map-popup-close {
@@ -201,13 +206,13 @@
   height: 36px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid var(--barca-blue);
+  border: 1px solid var(--border-subtle);
 }
 
 .map-popup-header h4 {
   font-size: 0.9rem;
   font-weight: 800;
-  color: var(--barca-blue);
+  color: var(--black-primary);
   line-height: 1.2;
 }
 
@@ -226,7 +231,7 @@
 }
 
 .map-popup-location svg {
-  color: var(--barca-red);
+  color: #000000;
 }
 
 .map-popup-action {
@@ -237,7 +242,7 @@
   width: 100%;
   padding: 6px 10px;
   border-radius: var(--radius-sm);
-  background-color: var(--barca-red);
+  background-color: #000000;
   color: #ffffff;
   font-size: 0.76rem;
   font-weight: 800;
