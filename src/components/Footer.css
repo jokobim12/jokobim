@@ -1,8 +1,8 @@
 .footer {
-  background-color: #09090b;
-  border-top: 3px solid var(--red-primary);
-  padding: 48px 0 28px 0;
-  color: #ffffff;
+  background-color: var(--bg-surface-alt);
+  border-top: 1px solid var(--border-subtle);
+  padding: 52px 0 30px 0;
+  color: var(--blue-deep);
   box-shadow: none !important;
 }
 
@@ -14,32 +14,32 @@
 }
 
 .footer-brand h3 {
-  font-size: 1.25rem;
-  color: #ffffff;
+  font-size: 1.28rem;
+  color: var(--blue-deep);
   margin-bottom: 8px;
-  font-weight: 900;
+  font-weight: 800;
 }
 
 .footer-brand h3 span {
-  color: var(--red-primary);
+  color: var(--blue-primary);
   font-weight: 700;
 }
 
 .footer-brand p {
-  font-size: 0.88rem;
-  color: #94a3b8;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
   max-width: 340px;
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 .footer-links h4,
 .footer-social h4 {
   font-size: 0.78rem;
-  color: #f1f5f9;
+  color: var(--blue-deep);
   margin-bottom: 14px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .footer-links ul {
@@ -49,14 +49,14 @@
 }
 
 .footer-links a {
-  font-size: 0.86rem;
-  color: #94a3b8;
-  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  font-weight: 500;
   transition: color var(--transition-fast);
 }
 
 .footer-links a:hover {
-  color: var(--red-primary);
+  color: var(--blue-primary);
 }
 
 .footer-social-icons {
@@ -66,12 +66,12 @@
 }
 
 .social-icon {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-sm);
-  background-color: #18181b;
-  border: 1px solid #27272a;
-  color: #ffffff;
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  color: var(--blue-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -81,8 +81,8 @@
 }
 
 .social-icon:hover {
-  background-color: var(--red-primary);
-  border-color: var(--red-primary);
+  background-color: var(--blue-primary);
+  border-color: var(--blue-primary);
   color: #ffffff;
 }
 
@@ -92,16 +92,16 @@
   justify-content: center;
   gap: 10px;
   padding-top: 24px;
-  border-top: 1px solid #27272a;
-  font-size: 0.8rem;
-  color: #94a3b8;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
   text-align: center;
   flex-wrap: wrap;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .dot-divider {
-  color: var(--red-primary);
+  color: var(--blue-primary);
 }
 
 @media (max-width: 768px) {

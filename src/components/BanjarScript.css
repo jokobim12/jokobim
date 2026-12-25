@@ -1,6 +1,6 @@
-/* Banjar Script Section (Black & White Minimalist) */
+/* Banjar Script Section (White & Blue + Deep Slate Developer Terminal) */
 .banjar-script {
-  background-color: #ffffff;
+  background-color: var(--bg-surface-alt);
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -8,18 +8,18 @@
 .bjr-grid {
   display: grid;
   grid-template-columns: 1.25fr 0.75fr;
-  gap: 36px;
+  gap: 32px;
   align-items: start;
 }
 
 /* ========================================================
-   AUTHENTIC MACBOOK TERMINAL / CODE WINDOW (macOS Dark)
-   Warna IDE / Developer Terminal yang kaya dan realistis
+   AUTHENTIC MACBOOK TERMINAL / CODE WINDOW (Slate Navy Dark)
+   Harmonious with White & Blue, LG Rounded, Thin Borders
    ======================================================== */
 .mac-terminal-window {
-  background-color: #1e1e1e;
-  border: 1px solid #333333;
-  border-radius: 10px;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -28,13 +28,13 @@
 
 /* macOS Title Bar */
 .mac-titlebar {
-  background-color: #282828;
-  border-bottom: 1px solid #333333;
-  height: 38px;
+  background-color: #0f172a;
+  border-bottom: 1px solid #334155;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 14px;
+  padding: 0 16px;
   user-select: none;
 }
 
@@ -46,8 +46,8 @@
 }
 
 .mac-dot {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   display: inline-block;
 }
@@ -69,7 +69,7 @@
 
 .mac-window-title {
   font-size: 0.75rem;
-  color: #9ca3af;
+  color: #94a3b8;
   font-weight: 600;
   text-align: center;
   letter-spacing: 0.02em;
@@ -81,9 +81,9 @@
 
 /* Editor Toolbar (Tabs & Action Buttons) */
 .mac-editor-toolbar {
-  background-color: #212121;
-  border-bottom: 1px solid #333333;
-  padding: 8px 14px;
+  background-color: #162032;
+  border-bottom: 1px solid #334155;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -94,7 +94,7 @@
 .mac-tab-group {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   overflow-x: auto;
 }
 
@@ -106,10 +106,10 @@
   font-size: 0.76rem;
   font-family: var(--font-mono);
   font-weight: 600;
-  color: #8a8a8e;
-  border-radius: 6px;
+  color: #94a3b8;
+  border-radius: 10px;
   background-color: transparent;
-  border: none;
+  border: 1px solid transparent;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
@@ -118,22 +118,23 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #636366;
+  background-color: #64748b;
 }
 
 .mac-tab-btn:hover {
   color: #ffffff;
-  background-color: #2c2c2e;
+  background-color: #26354d;
 }
 
 .mac-tab-btn.active {
   color: #ffffff;
-  background-color: #323234;
+  background-color: #26354d;
+  border-color: #3b4f6e;
   box-shadow: none !important;
 }
 
 .mac-tab-btn.active .tab-dot {
-  background-color: #27c93f;
+  background-color: #38bdf8;
 }
 
 .mac-action-group {
@@ -146,26 +147,26 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 11px;
+  padding: 6px 12px;
   font-size: 0.74rem;
   font-family: var(--font-mono);
   font-weight: 600;
-  border-radius: 6px;
+  border-radius: 10px;
   cursor: pointer;
   transition: all var(--transition-fast);
-  border: 1px solid #3a3a3c;
-  background-color: #2c2c2e;
-  color: #f5f5f7;
+  border: 1px solid #334155;
+  background-color: #1e293b;
+  color: #f1f5f9;
   box-shadow: none !important;
 }
 
 .mac-btn:hover {
-  background-color: #3a3a3c;
+  background-color: #334155;
   color: #ffffff;
 }
 
 .mac-reset-btn {
-  color: #d1d5db;
+  color: #cbd5e1;
 }
 
 .mac-copy-btn .icon-copied {
@@ -173,34 +174,25 @@
 }
 
 .mac-run-btn {
-  background-color: #238636;
-  border-color: #2ea043;
+  background-color: var(--blue-primary);
+  border-color: var(--blue-primary);
   color: #ffffff;
   font-weight: 700;
   box-shadow: none !important;
 }
 
 .mac-run-btn:hover {
-  background-color: #2ea043;
-  border-color: #2ea043;
-}
-
-.spin-run {
-  animation: spinRun 0.6s linear infinite;
-}
-
-@keyframes spinRun {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  background-color: var(--blue-hover);
+  border-color: var(--blue-hover);
 }
 
 /* Hint Banner */
 .mac-editor-hint {
-  background-color: #262626;
-  border-bottom: 1px solid #333333;
-  padding: 8px 16px;
+  background-color: #1a2436;
+  border-bottom: 1px solid #334155;
+  padding: 9px 16px;
   font-size: 0.75rem;
-  color: #d1d5db;
+  color: #cbd5e1;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -208,20 +200,20 @@
 }
 
 .hint-pill {
-  background-color: #38383a;
-  color: #38bdf8;
+  background-color: #1e3a8a;
+  color: #93c5fd;
   font-size: 0.65rem;
-  font-weight: 800;
-  padding: 2px 6px;
-  border-radius: 4px;
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 8px;
+  letter-spacing: 0.04em;
   flex-shrink: 0;
-  border: 1px solid #475569;
+  border: 1px solid #2563eb;
 }
 
 /* Code Viewport */
 .mac-code-viewport {
-  background-color: #1e1e1e;
+  background-color: #1e293b;
   padding: 22px 20px;
   overflow-x: auto;
   min-height: 220px;
@@ -240,7 +232,7 @@
   gap: 4px;
   font-size: 0.88rem;
   line-height: 1.7;
-  color: #c9d1d9;
+  color: #e2e8f0;
 }
 
 .code-line.indent {
@@ -248,7 +240,7 @@
 }
 
 .code-line.comment {
-  color: #7f848e;
+  color: #94a3b8;
   font-style: italic;
   margin-bottom: 4px;
 }
@@ -259,44 +251,44 @@
 
 /* Syntax Highlighting */
 .kw-def {
-  color: #ff7b72;
+  color: #f472b6;
   font-weight: 700;
 }
 
 .kw-control {
-  color: #d2a8ff;
+  color: #c084fc;
   font-weight: 700;
 }
 
 .kw-func {
-  color: #79c0ff;
+  color: #60a5fa;
   font-weight: 700;
 }
 
 .var-name {
-  color: #e5c07b;
+  color: #fcd34d;
   font-weight: 600;
 }
 
 .op {
-  color: #56b6c2;
+  color: #38bdf8;
 }
 
 .punc {
-  color: #c9d1d9;
+  color: #cbd5e1;
 }
 
 .str-quote {
-  color: #7ee787;
+  color: #4ade80;
   font-weight: 700;
 }
 
 .str-val {
-  color: #7ee787;
+  color: #4ade80;
 }
 
 .num-val {
-  color: #ffa657;
+  color: #fb923c;
   font-weight: 600;
 }
 
@@ -304,39 +296,39 @@
 .mac-inline-input {
   font-family: inherit;
   font-size: 0.86rem;
-  color: #7ee787;
-  background-color: #282c34;
-  border: 1px dashed #58a6ff;
-  border-radius: 4px;
-  padding: 1px 6px;
+  color: #4ade80;
+  background-color: #0f172a;
+  border: 1px dashed #60a5fa;
+  border-radius: 8px;
+  padding: 1px 7px;
   margin: 0 1px;
   line-height: 1.4;
   transition: all var(--transition-fast);
-  outline: none;
   box-shadow: none !important;
 }
 
 .mac-inline-input:hover {
-  border-color: #79c0ff;
-  background-color: #2c313a;
+  border-color: #93c5fd;
+  background-color: #162032;
 }
 
 .mac-inline-input:focus {
+  outline: none;
   border: 1px solid #38bdf8;
-  background-color: #1f232a;
-  color: #a3e635;
+  background-color: #0f172a;
+  color: #86efac;
 }
 
 .mac-inline-input.num-input {
-  color: #ffa657;
+  color: #fb923c;
   text-align: center;
 }
 
-/* macOS Terminal Console (Output) */
+/* Terminal Console (Output) */
 .mac-terminal-console {
-  background-color: #141414;
-  border-top: 1px solid #333333;
-  padding: 16px 20px;
+  background-color: #0f172a;
+  border-top: 1px solid #334155;
+  padding: 18px 20px;
 }
 
 .mac-console-header {
@@ -345,7 +337,7 @@
   gap: 8px;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #8b949e;
+  color: #94a3b8;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 8px;
@@ -371,21 +363,21 @@
 }
 
 .prompt-sep {
-  color: #8b949e;
+  color: #64748b;
 }
 
 .prompt-dir {
-  color: #38bdf8;
+  color: #60a5fa;
   font-weight: 600;
 }
 
 .prompt-sign {
-  color: #f0f6fc;
+  color: #f8fafc;
   font-weight: 700;
 }
 
 .prompt-cmd {
-  color: #e6edf3;
+  color: #e2e8f0;
 }
 
 .mac-console-output {
@@ -393,7 +385,7 @@
   font-family: inherit;
   font-size: 0.84rem;
   line-height: 1.6;
-  color: #f0f6fc;
+  color: #f8fafc;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -402,8 +394,7 @@
 .bjr-info-card {
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
-  border-top: 4px solid #000000;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg);
   padding: 26px;
   display: flex;
   flex-direction: column;
@@ -412,15 +403,15 @@
 }
 
 .info-title {
-  font-size: 1.3rem;
-  font-weight: 900;
-  color: var(--black-primary);
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--blue-deep);
   margin-bottom: 10px;
   letter-spacing: -0.02em;
 }
 
 .info-desc {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--text-secondary);
   line-height: 1.65;
   margin-bottom: 22px;
@@ -437,50 +428,49 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
   background-color: var(--bg-surface-alt);
   border: 1px solid var(--border-subtle);
-  border-left: 3.5px solid #000000;
   box-shadow: none !important;
-  transition: all var(--transition-fast);
+  transition: border-color var(--transition-fast);
 }
 
 .spec-item:hover {
-  border-color: #000000;
+  border-color: var(--border-hover);
 }
 
 .spec-badge {
   font-size: 0.78rem;
-  color: #000000;
-  font-weight: 800;
-  background-color: #ffffff;
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
+  color: var(--blue-primary);
+  font-weight: 700;
+  background-color: var(--blue-subtle);
+  padding: 3px 10px;
+  border-radius: 8px;
   border: 1px solid var(--border-subtle);
   width: fit-content;
 }
 
 .spec-detail strong {
-  font-size: 0.88rem;
-  color: var(--black-primary);
-  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--blue-deep);
+  font-weight: 700;
   display: block;
-  margin-top: 3px;
+  margin-top: 4px;
 }
 
 .spec-detail p {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--text-secondary);
   margin-top: 2px;
 }
 
 .spec-detail code {
   background-color: #ffffff;
-  padding: 1px 5px;
-  border-radius: 3px;
+  padding: 2px 6px;
+  border-radius: 6px;
   font-size: 0.78rem;
-  color: #000000;
+  color: var(--blue-primary);
   border: 1px solid var(--border-subtle);
 }
 

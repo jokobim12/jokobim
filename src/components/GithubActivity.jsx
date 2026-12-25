@@ -3,10 +3,10 @@ import { FaGithub, FaCodeBranch, FaFolderOpen, FaFire, FaCalendarAlt, FaSync, Fa
 import './GithubActivity.css';
 
 const topLanguages = [
-    { name: 'PHP / Laravel', percent: 42.5, color: '#000000' },
-    { name: 'JavaScript / React', percent: 35.0, color: '#3f3f46' },
-    { name: 'HTML & CSS', percent: 15.0, color: '#71717a' },
-    { name: 'SQL / Others', percent: 7.5, color: '#a1a1aa' },
+    { name: 'PHP / Laravel', percent: 42.5, color: '#1d4ed8' },
+    { name: 'JavaScript / React', percent: 35.0, color: '#3b82f6' },
+    { name: 'HTML & CSS', percent: 15.0, color: '#60a5fa' },
+    { name: 'SQL / Others', percent: 7.5, color: '#93c5fd' },
 ];
 
 function GithubActivity() {
@@ -116,7 +116,7 @@ function GithubActivity() {
         });
     };
 
-    const chartColor = '000000';
+    const chartColor = '2563eb';
 
     return (
         <section className="github-activity section" id="activity">

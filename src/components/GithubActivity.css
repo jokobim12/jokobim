@@ -14,57 +14,52 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 16px 20px;
+  padding: 18px 20px;
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
-  border-left: 4px solid #000000;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg);
   box-shadow: none !important;
   transition: border-color var(--transition-fast);
 }
 
 .gh-stat-card:hover {
-  border-color: #000000;
-}
-
-.gh-stat-card:nth-child(2) {
-  border-left-color: #000000;
+  border-color: var(--border-hover);
 }
 
 .stat-icon {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.2rem;
   flex-shrink: 0;
-  background-color: var(--bg-surface-alt);
-  color: #000000;
+  background-color: var(--blue-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--blue-primary);
 }
 
 .stat-number {
   display: block;
-  font-size: 1.35rem;
+  font-size: 1.38rem;
   font-weight: 800;
-  color: var(--black-primary);
+  color: var(--blue-deep);
   line-height: 1.2;
 }
 
 .stat-label {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--text-tertiary);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* Calendar Card */
 .gh-calendar-card {
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
-  border-top: 4px solid #000000;
-  border-radius: var(--radius-sm);
-  padding: 22px;
+  border-radius: var(--radius-lg);
+  padding: 24px;
   margin-bottom: 24px;
   box-shadow: none !important;
 }
@@ -82,19 +77,19 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 800;
-  font-size: 0.95rem;
-  color: var(--black-primary);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--blue-deep);
 }
 
 .gh-calendar-title svg {
-  color: #000000;
+  color: var(--blue-primary);
 }
 
 .gh-view-profile-link {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #000000;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--blue-primary);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -102,6 +97,7 @@
 }
 
 .gh-view-profile-link:hover {
+  color: var(--blue-hover);
   text-decoration: underline;
 }
 
@@ -127,27 +123,27 @@
   justify-content: flex-end;
   gap: 8px;
   margin-top: 12px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.76rem;
+  font-weight: 500;
   color: var(--text-tertiary);
 }
 
 .gh-legend-boxes {
   display: flex;
-  gap: 3px;
+  gap: 4px;
 }
 
 .legend-box {
   width: 10px;
   height: 10px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
-.legend-box.level-0 { background-color: var(--border-subtle); }
-.legend-box.level-1 { background-color: #d4d4d8; }
-.legend-box.level-2 { background-color: #a1a1aa; }
-.legend-box.level-3 { background-color: #52525b; }
-.legend-box.level-4 { background-color: #000000; }
+.legend-box.level-0 { background-color: #e2e8f0; }
+.legend-box.level-1 { background-color: #bfdbfe; }
+.legend-box.level-2 { background-color: #93c5fd; }
+.legend-box.level-3 { background-color: #3b82f6; }
+.legend-box.level-4 { background-color: #1d4ed8; }
 
 /* Grid Activity & Widgets */
 .gh-activity-grid {
@@ -159,23 +155,23 @@
 .gh-widget-card {
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 20px;
+  border-radius: var(--radius-lg);
+  padding: 22px;
   margin-bottom: 20px;
   box-shadow: none !important;
 }
 
 .widget-title {
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: var(--black-primary);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--blue-deep);
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .widget-title svg {
-  color: #000000;
+  color: var(--blue-primary);
 }
 
 .widget-header-row {
@@ -191,11 +187,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
-  background-color: #000000;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background-color: var(--blue-primary);
   color: #ffffff;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.76rem;
   box-shadow: none !important;
 }
@@ -211,7 +207,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 12px;
+  padding: 10px 14px;
   background-color: var(--bg-surface-alt);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
@@ -219,35 +215,36 @@
 }
 
 .native-stat-item:hover {
-  background-color: #ebebee;
-  border-color: #000000;
+  background-color: var(--blue-subtle);
+  border-color: var(--border-hover);
 }
 
 .native-stat-icon {
-  color: #000000;
+  color: var(--blue-primary);
   font-size: 0.9rem;
   margin-right: 8px;
 }
 
 .native-stat-label {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--text-secondary);
-  font-weight: 600;
+  font-weight: 500;
   flex-grow: 1;
 }
 
 .native-stat-val {
-  font-size: 0.86rem;
-  font-weight: 800;
-  color: var(--black-primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--blue-deep);
 }
 
 /* Native Languages Styling */
 .lang-progress-bar {
   display: flex;
-  height: 8px;
-  border-radius: var(--radius-sm);
+  height: 10px;
+  border-radius: var(--radius-full);
   overflow: hidden;
+  margin-top: 14px;
   margin-bottom: 14px;
   background-color: var(--border-subtle);
 }
@@ -266,7 +263,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
 }
 
 .lang-color-dot {
@@ -277,15 +274,15 @@
 }
 
 .lang-name {
-  color: var(--black-primary);
-  font-weight: 700;
+  color: var(--blue-deep);
+  font-weight: 600;
 }
 
 .lang-percentage {
   color: var(--text-tertiary);
   font-size: 0.78rem;
   margin-left: auto;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Timeline Card */
@@ -304,25 +301,26 @@
 }
 
 .timeline-header h3 {
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: var(--black-primary);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--blue-deep);
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .timeline-header h3 svg {
-  color: #000000;
+  color: var(--blue-primary);
 }
 
 .live-badge {
-  background-color: #000000;
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
+  background-color: var(--blue-subtle);
+  color: var(--blue-primary);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
   box-shadow: none !important;
 }
 
@@ -331,7 +329,7 @@
   flex-direction: column;
   gap: 14px;
   position: relative;
-  padding-left: 14px;
+  padding-left: 16px;
 }
 
 .gh-timeline-list::before {
@@ -340,7 +338,7 @@
   left: 4px;
   top: 8px;
   bottom: 8px;
-  width: 2px;
+  width: 1px;
   background-color: var(--border-subtle);
 }
 
@@ -351,12 +349,12 @@
 
 .timeline-dot {
   position: absolute;
-  left: -14px;
+  left: -16px;
   top: 6px;
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background-color: #000000;
+  background-color: var(--blue-primary);
 }
 
 .timeline-item-top {
@@ -369,9 +367,9 @@
 }
 
 .repo-name-link {
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: var(--black-primary);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--blue-primary);
   transition: all var(--transition-fast);
 }
 
@@ -380,24 +378,24 @@
 }
 
 .timeline-date {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   color: var(--text-tertiary);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .timeline-item-title {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--black-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--blue-deep);
 }
 
 .timeline-item-desc {
   font-size: 0.78rem;
   color: var(--text-secondary);
   background-color: var(--bg-surface-alt);
-  padding: 5px 8px;
-  border-radius: var(--radius-sm);
-  margin-top: 4px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  margin-top: 5px;
   border: 1px solid var(--border-subtle);
   word-break: break-word;
 }
@@ -415,7 +413,7 @@
     gap: 10px;
   }
   .gh-calendar-card {
-    padding: 16px 12px;
+    padding: 18px 14px;
   }
   .lang-list-grid {
     grid-template-columns: 1fr;

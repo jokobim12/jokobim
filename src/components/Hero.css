@@ -1,8 +1,21 @@
 .hero {
-  padding-top: 110px;
-  padding-bottom: 60px;
+  padding-top: 112px;
+  padding-bottom: 68px;
   background-color: var(--bg-page);
   position: relative;
+  overflow: hidden;
+}
+
+.hero-with-parallax {
+  padding-bottom: 168px;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-container-front {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-grid {
@@ -23,75 +36,74 @@
   align-items: center;
   gap: 8px;
   width: fit-content;
-  padding: 4px 12px;
-  background-color: var(--bg-surface-alt);
+  padding: 6px 14px;
+  background-color: transparent;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--black-muted);
-  margin-bottom: 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--blue-primary);
+  margin-bottom: 18px;
 }
 
 .badge-bullet {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #000000;
+  background-color: var(--blue-primary);
 }
 
 .hero-name {
-  font-size: clamp(2.4rem, 4.4vw, 3.4rem);
-  font-weight: 900;
+  font-size: clamp(2.45rem, 4.5vw, 3.5rem);
+  font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.035em;
-  color: var(--black-primary);
+  letter-spacing: -0.03em;
+  color: var(--blue-primary);
   margin-bottom: 10px;
 }
 
 .hero-aka {
-  color: var(--black-light);
+  color: var(--blue-primary);
   font-weight: 600;
-  font-size: 0.7em;
+  font-size: 0.68em;
   letter-spacing: -0.01em;
-  margin-left: 4px;
+  margin-left: 6px;
 }
 
 .hero-role-title {
-  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
-  font-weight: 700;
-  color: var(--black-primary);
+  font-size: clamp(1.06rem, 1.8vw, 1.26rem);
+  font-weight: 600;
+  color: var(--blue-dark);
   margin-bottom: 16px;
   line-height: 1.4;
 }
 
 .hero-role-title strong {
-  font-weight: 800;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  font-weight: 700;
+  color: var(--blue-primary);
 }
 
 .hero-bio {
-  font-size: 0.98rem;
+  font-size: 1rem;
   color: var(--text-secondary);
-  line-height: 1.7;
-  margin-bottom: 24px;
+  line-height: 1.72;
+  margin-bottom: 26px;
   max-width: 580px;
   text-align: var(--text-justify);
 }
 
 .hero-bio strong {
-  color: var(--black-primary);
+  color: var(--blue-deep);
   font-weight: 700;
 }
 
 .hero-bio em {
-  color: var(--black-primary);
+  color: var(--blue-primary);
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
 }
 
-/* Button Group (2 Simple, Crisp Buttons) */
+/* Button Group */
 .hero-btn-group {
   display: flex;
   align-items: center;
@@ -104,34 +116,34 @@
   box-shadow: none !important;
 }
 
-/* Clean Highlights Strip (Single sleek row) */
+/* Clean Highlights Strip */
 .hero-highlights-strip {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 22px;
-  padding-bottom: 20px;
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .highlight-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 7px;
+  padding: 7px 14px;
   background-color: var(--bg-surface-alt);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--black-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--blue-deep);
   box-shadow: none !important;
 }
 
 .pill-ic {
-  color: #000000;
-  font-size: 0.88rem;
+  color: var(--blue-primary);
+  font-size: 0.9rem;
 }
 
 /* Social Strip */
@@ -146,27 +158,59 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 14px;
+  padding: 8px 16px;
   border-radius: var(--radius-sm);
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
-  color: var(--black-primary);
-  font-size: 0.84rem;
-  font-weight: 700;
+  color: var(--blue-deep);
+  font-size: 0.86rem;
+  font-weight: 600;
   box-shadow: none !important;
   transition: all var(--transition-fast);
 }
 
 .social-btn:hover {
-  background-color: #000000;
-  border-color: #000000;
+  background-color: var(--blue-primary);
+  border-color: var(--blue-primary);
   color: #ffffff;
 }
 
-/* Right Photo Column: Clean, Minimalist Portrait */
+/* Right Photo Column: Interactive 3D Physics ID Card */
 .hero-photo-col {
   display: flex;
   justify-content: center;
+  perspective: 1100px;
+}
+
+.id-card-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 360px;
+}
+
+.lanyard-strap-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: -8px;
+  z-index: 2;
+}
+
+.lanyard-ribbon {
+  width: 24px;
+  height: 36px;
+  background-color: var(--blue-primary);
+  border-radius: 6px 6px 0 0;
+}
+
+.lanyard-clip {
+  width: 34px;
+  height: 14px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
 }
 
 .photo-card-clean {
@@ -175,26 +219,89 @@
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
+  padding: 12px;
   overflow: hidden;
   box-shadow: none !important;
 }
 
+.id-card-3d {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: border-color var(--transition-fast);
+}
+
+.id-card-3d:hover {
+  border-color: var(--blue-border);
+}
+
+.id-card-slot {
+  width: 48px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  margin: 0 auto 10px auto;
+}
+
+.id-card-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 10px 4px;
+}
+
+.id-org {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--blue-primary);
+  letter-spacing: 0.04em;
+}
+
+.id-year {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+.id-photo-frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
 .photo-main-clean {
   width: 100%;
-  height: 380px;
+  height: 340px;
   object-fit: cover;
   object-position: center 15%;
   display: block;
-  border-radius: var(--radius-lg);
+}
+
+.id-card-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--blue-deep);
 }
 
 .photo-caption-clean {
-  padding: 16px 18px;
+  padding: 16px 10px 8px 10px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   background-color: #ffffff;
-  border-radius: 16px;
 }
 
 .caption-head {
@@ -205,13 +312,13 @@
 }
 
 .caption-name {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--black-primary);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--blue-deep);
 }
 
 .caption-domicile {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--text-secondary);
   display: flex;
   align-items: center;
@@ -219,18 +326,18 @@
 }
 
 .loc-icon {
-  color: var(--black-light);
+  color: var(--blue-primary);
 }
 
 .caption-status {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--black-muted);
-  background-color: var(--bg-surface-alt);
-  padding: 3px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--blue-primary);
+  background-color: var(--blue-subtle);
+  padding: 4px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
 }
@@ -239,14 +346,14 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #10b981;
+  background-color: var(--blue-primary);
 }
 
 /* Mobile Responsiveness */
 @media (max-width: 960px) {
   .hero {
-    padding-top: 86px;
-    padding-bottom: 40px;
+    padding-top: 90px;
+    padding-bottom: 44px;
   }
 
   .hero-grid {
@@ -265,7 +372,7 @@
 
 @media (max-width: 600px) {
   .hero-name {
-    font-size: 2.1rem;
+    font-size: 2.15rem;
   }
 
   .hero-role-title {

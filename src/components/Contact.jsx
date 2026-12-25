@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaPaperPlane, FaWhatsapp, FaComments } from 'react-icons/fa';
+import { showToast } from './Toast';
 import './Contact.css';
 
 function Contact() {
@@ -11,6 +13,7 @@ function Contact() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        showToast('Membuka aplikasi email Anda...');
         const subject = encodeURIComponent(`Pesan Portofolio dari ${form.name}`);
         const body = encodeURIComponent(`Nama: ${form.name}\nEmail: ${form.email}\n\nPesan:\n${form.message}`);
         window.location.href = `mailto:jokobimantaro88@gmail.com?subject=${subject}&body=${body}`;
@@ -18,9 +21,10 @@ function Contact() {
 
     const handleWhatsAppSubmit = () => {
         if (!form.name || !form.message) {
-            alert('Mohon isi nama dan pesan Anda terlebih dahulu.');
+            showToast('Mohon isi nama dan pesan Anda terlebih dahulu.', 'info');
             return;
         }
+        showToast('Mengarahkan ke WhatsApp...');
         const text = encodeURIComponent(`Halo Joko Bimantaro,\n\nNama: ${form.name}\nEmail: ${form.email || '-'}\n\nPesan:\n${form.message}`);
         window.open(`https://wa.me/6283112294396?text=${text}`, '_blank');
     };
@@ -131,16 +135,25 @@ function Contact() {
                             </div>
 
                             <div className="contact-form-actions">
-                                <button type="submit" className="btn btn-primary">
+                                <motion.button
+                                    type="submit"
+                                    className="btn btn-primary"
+                                    whileHover={{ y: -2, scale: 1.02 }}
+                                    whileTap={{ scale: 0.94 }}
+                                    transition={{ type: 'spring', stiffness: 420, damping: 18 }}
+                                >
                                     <FaPaperPlane /> Kirim via Email
-                                </button>
-                                <button
+                                </motion.button>
+                                <motion.button
                                     type="button"
                                     onClick={handleWhatsAppSubmit}
                                     className="btn btn-secondary btn-wa"
+                                    whileHover={{ y: -2, scale: 1.02 }}
+                                    whileTap={{ scale: 0.94 }}
+                                    transition={{ type: 'spring', stiffness: 420, damping: 18 }}
                                 >
                                     <FaWhatsapp /> Kirim via WhatsApp
-                                </button>
+                                </motion.button>
                             </div>
                         </form>
                     </div>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaFolderOpen,
   FaExternalLinkAlt,
@@ -6,7 +7,9 @@ import {
   FaGamepad,
   FaDownload,
   FaStar,
-  FaCodeBranch
+  FaCodeBranch,
+  FaThLarge,
+  FaList
 } from 'react-icons/fa';
 import './Portfolio.css';
 
@@ -115,6 +118,7 @@ const categories = ['Semua', 'Web App', 'Game', 'Sistem Kampus'];
 
 function Portfolio() {
   const [activeFilter, setActiveFilter] = useState('Semua');
+  const [viewMode, setViewMode] = useState('grid');
 
   const filteredProjects = activeFilter === 'Semua'
     ? projects
@@ -130,109 +134,164 @@ function Portfolio() {
               <FaFolderOpen /> Koleksi Karya
             </div>
             <h2 className="section-title">
-              Portofolio & <span className="highlight">Proyek Unggulan</span>
+              Portofolio &amp; <span className="highlight">Proyek Unggulan</span>
             </h2>
             <p className="section-subtitle">
               Pilihan sistem aplikasi, website produksi, dan game yang dirancang dengan arsitektur bersih serta performa optimal.
             </p>
           </div>
 
-          {/* Filter Tabs */}
-          <div className="portfolio-filters">
-            {categories.map((cat) => (
+          {/* Controls: Filter Tabs + View Switcher */}
+          <div className="portfolio-controls">
+            <div className="portfolio-filters" role="tablist" aria-label="Filter kategori proyek">
+              {categories.map((cat) => {
+                const isActive = activeFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`filter-btn ${isActive ? 'active' : ''}`}
+                    onClick={() => setActiveFilter(cat)}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="portfolio-filter-pill"
+                        className="filter-active-bg"
+                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      />
+                    )}
+                    <span className="filter-btn-label">{cat}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="view-mode-toggle" aria-label="Mode tampilan proyek">
               <button
-                key={cat}
-                className={`filter-btn ${activeFilter === cat ? 'active' : ''}`}
-                onClick={() => setActiveFilter(cat)}
+                type="button"
+                className={`view-btn ${viewMode === 'grid' ? 'active' : ''}`}
+                onClick={() => setViewMode('grid')}
+                aria-label="Tampilan Grid"
+                title="Tampilan Grid"
               >
-                {cat}
+                <FaThLarge />
               </button>
-            ))}
+              <button
+                type="button"
+                className={`view-btn ${viewMode === 'list' ? 'active' : ''}`}
+                onClick={() => setViewMode('list')}
+                aria-label="Tampilan List Editorial"
+                title="Tampilan List Editorial"
+              >
+                <FaList />
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Project Grid */}
-        <div className="portfolio-grid">
-          {filteredProjects.map((item) => (
-            <article className={`project-card ${item.featured ? 'featured' : ''}`} key={item.id}>
-              {/* Media Preview */}
-              <div className="project-image-box">
-                <img
-                  src={item.image}
-                  alt={`Preview ${item.title}`}
-                  className="project-image"
-                  loading="lazy"
-                  width="600"
-                  height="340"
-                />
-                <div className="project-badge-pill">
-                  {item.category === 'Game' && <FaGamepad className="badge-ic" />}
-                  <span>{item.badgeText}</span>
-                </div>
-              </div>
-
-              {/* Body Content */}
-              <div className="project-body">
-                <div className="project-title-group">
-                  <h3 className="project-title">{item.title}</h3>
-                  <span className="project-subtitle">{item.subtitle}</span>
-                </div>
-
-                <p className="project-desc">{item.desc}</p>
-
-                {/* Tech Pills */}
-                <div className="project-tech-tags">
-                  {item.techs.map((tech) => (
-                    <span className="tech-tag" key={tech}>
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Footer Actions */}
-                <div className="project-footer">
-                  <div className="project-stats font-mono">
-                    {item.stars !== undefined && (
-                      <span className="stat-pill" title="Stars">
-                        <FaStar className="star-ic" /> {item.stars}
-                      </span>
-                    )}
-                    {item.forks !== undefined && (
-                      <span className="stat-pill" title="Forks">
-                        <FaCodeBranch className="fork-ic" /> {item.forks}
-                      </span>
-                    )}
+        {/* Project Grid / Editorial List */}
+        <motion.div
+          layout
+          className={viewMode === 'grid' ? 'portfolio-grid' : 'portfolio-list'}
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((item, idx) => (
+              <motion.article
+                layout
+                key={item.id}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className={`project-card ${item.featured ? 'featured' : ''} ${viewMode === 'list' ? 'list-card' : ''}`}
+              >
+                {viewMode === 'list' && (
+                  <div className="list-index-col font-mono">
+                    {String(idx + 1).padStart(2, '0')}
                   </div>
+                )}
 
-                  <div className="project-links">
-                    {item.demo && (
-                      <a
-                        href={item.demo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-action demo"
-                        title={item.category === 'Game' ? 'Kunjungi Website & Unduh Game' : 'Buka Website Langsung'}
-                      >
-                        {item.category === 'Game' ? <FaDownload /> : <FaExternalLinkAlt />} {item.category === 'Game' ? 'Unduh Game' : 'Live Demo'}
-                      </a>
-                    )}
-                    {item.github && (
-                      <a
-                        href={item.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-action gh"
-                        title="Lihat Kode di GitHub"
-                      >
-                        <FaGithub /> Kode
-                      </a>
-                    )}
+                {/* Media Preview */}
+                <div className="project-image-box">
+                  <img
+                    src={item.image}
+                    alt={`Preview ${item.title}`}
+                    className="project-image"
+                    loading="lazy"
+                    width="600"
+                    height="340"
+                  />
+                  <div className="project-badge-pill">
+                    {item.category === 'Game' && <FaGamepad className="badge-ic" />}
+                    <span>{item.badgeText}</span>
                   </div>
                 </div>
-              </div>
-            </article>
-          ))}
-        </div>
+
+                {/* Body Content */}
+                <div className="project-body">
+                  <div className="project-title-group">
+                    <h3 className="project-title">{item.title}</h3>
+                    <span className="project-subtitle">{item.subtitle}</span>
+                  </div>
+
+                  <p className="project-desc">{item.desc}</p>
+
+                  {/* Tech Pills */}
+                  <div className="project-tech-tags">
+                    {item.techs.map((tech) => (
+                      <span className="tech-tag" key={tech}>
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Footer Actions */}
+                  <div className="project-footer">
+                    <div className="project-stats font-mono">
+                      {item.stars !== undefined && (
+                        <span className="stat-pill" title="Stars">
+                          <FaStar className="star-ic" /> {item.stars}
+                        </span>
+                      )}
+                      {item.forks !== undefined && (
+                        <span className="stat-pill" title="Forks">
+                          <FaCodeBranch className="fork-ic" /> {item.forks}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="project-links">
+                      {item.demo && (
+                        <a
+                          href={item.demo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-action demo"
+                          title={item.category === 'Game' ? 'Kunjungi Website & Unduh Game' : 'Buka Website Langsung'}
+                        >
+                          {item.category === 'Game' ? <FaDownload /> : <FaExternalLinkAlt />} {item.category === 'Game' ? 'Unduh Game' : 'Live Demo'}
+                        </a>
+                      )}
+                      {item.github && (
+                        <a
+                          href={item.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-action gh"
+                          title="Lihat Kode di GitHub"
+                        >
+                          <FaGithub /> Kode
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import {
   FaBars,
   FaTimes,
@@ -8,7 +9,8 @@ import {
   FaTrophy,
   FaUser,
   FaEnvelope,
-  FaFileAlt
+  FaFileAlt,
+  FaSearch
 } from 'react-icons/fa';
 import './Navbar.css';
 
@@ -22,7 +24,7 @@ const navLinks = [
   { label: 'Kontak', href: '#contact', icon: <FaEnvelope /> },
 ];
 
-function Navbar() {
+function Navbar({ onOpenCommand }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('#home');
@@ -36,7 +38,7 @@ function Navbar() {
           setScrolled(window.scrollY > 30);
 
           const sections = ['home', 'about', 'banjar-script', 'niskala-masa', 'portfolio', 'prestasi', 'cv', 'contact'];
-          const scrollPos = window.scrollY + 120;
+          const scrollPos = window.scrollY + 140;
 
           for (const id of sections) {
             const el = document.getElementById(id);
@@ -72,34 +74,51 @@ function Navbar() {
     <header className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
       <div className="container navbar-container">
         {/* Brand */}
-        <a href="#home" className="navbar-brand" onClick={(e) => handleNavClick(e, '#home')}>
+        <a href="#home" className="navbar-brand" onClick={(e) => handleNavClick(e, '#home')} aria-label="Beranda Joko Bimantaro">
           <div className="brand-badge">JB</div>
-          <div className="brand-info">
-            <span className="brand-name">Joko Bimantaro</span>
-            <span className="brand-status">
-              <span className="status-dot"></span>
-              Tersedia untuk kerja
-            </span>
-          </div>
         </a>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation with gliding active pill */}
         <nav className="navbar-links" aria-label="Navigasi Utama">
-          {navLinks.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={`nav-link ${activeSection === item.href ? 'active' : ''}`}
-              onClick={(e) => handleNavClick(e, item.href)}
-            >
-              {item.label}
-              {item.badge && <span className="nav-pill">{item.badge}</span>}
-            </a>
-          ))}
+          {navLinks.map((item) => {
+            const isActive = activeSection === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`nav-link ${isActive ? 'active' : ''}`}
+                onClick={(e) => handleNavClick(e, item.href)}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    className="nav-active-bg"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="nav-link-content">
+                  {item.label}
+                  {item.badge && <span className="nav-pill">{item.badge}</span>}
+                </span>
+              </a>
+            );
+          })}
         </nav>
 
         {/* Action Buttons */}
         <div className="navbar-actions">
+          <button
+            type="button"
+            className="cmd-trigger-btn"
+            onClick={onOpenCommand}
+            aria-label="Buka navigasi cepat (Ctrl+K)"
+            title="Navigasi Cepat (Ctrl + K)"
+          >
+            <FaSearch className="cmd-trigger-ic" aria-hidden="true" />
+            <span className="cmd-trigger-label">Cari</span>
+            <kbd className="cmd-kbd font-mono">Ctrl K</kbd>
+          </button>
+
           <a
             href="#contact"
             className="btn btn-primary btn-sm desktop-only"
@@ -110,6 +129,7 @@ function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
             className="mobile-toggle"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}

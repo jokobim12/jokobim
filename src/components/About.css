@@ -18,7 +18,7 @@
 
 .about-image-card {
   position: relative;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   background-color: #ffffff;
@@ -27,7 +27,7 @@
 }
 
 .about-image-card:hover {
-  border-color: #000000;
+  border-color: var(--border-hover);
 }
 
 .about-image {
@@ -46,45 +46,44 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px 16px;
-  background-color: #000000;
-  border-left: 4px solid #ffffff;
-  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  background-color: var(--blue-primary);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-md);
   color: #ffffff;
   box-shadow: none !important;
 }
 
 .award-badge-icon {
   font-size: 1.4rem;
-  color: #000000;
+  color: var(--blue-primary);
   background: #ffffff;
-  padding: 5px;
+  padding: 6px;
   border-radius: var(--radius-sm);
   flex-shrink: 0;
 }
 
 .about-image-badge strong {
   display: block;
-  font-size: 0.92rem;
-  font-weight: 800;
-  line-height: 1.2;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.25;
   color: #ffffff;
 }
 
 .about-image-badge span {
-  font-size: 0.78rem;
-  color: #a1a1aa;
+  font-size: 0.8rem;
+  color: #dbeafe;
 }
 
 .about-quick-meta {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 18px;
+  padding: 20px;
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
-  border-left: 3.5px solid #000000;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg);
   box-shadow: none !important;
 }
 
@@ -92,7 +91,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 8px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -102,29 +101,29 @@
 }
 
 .meta-label {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--text-tertiary);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .meta-value {
-  font-size: 0.88rem;
-  color: var(--black-primary);
-  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--blue-deep);
+  font-weight: 600;
 }
 
 .meta-value.available {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #10b981;
+  color: var(--blue-primary);
 }
 
 .status-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #10b981;
+  background-color: var(--blue-primary);
 }
 
 /* Right Text Column */
@@ -135,9 +134,9 @@
 }
 
 .bio-title {
-  font-size: 1.5rem;
-  font-weight: 900;
-  color: var(--black-primary);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--blue-deep);
   margin-bottom: 12px;
   letter-spacing: -0.02em;
 }
@@ -145,12 +144,12 @@
 .bio-paragraph {
   font-size: 1rem;
   color: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.72;
   margin-bottom: 12px;
 }
 
 .bio-paragraph strong {
-  color: var(--black-primary);
+  color: var(--blue-deep);
   font-weight: 700;
 }
 
@@ -159,11 +158,10 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 18px 20px;
+  padding: 20px 22px;
   background-color: var(--bg-surface-alt);
   border: 1px solid var(--border-subtle);
-  border-left: 4px solid #000000;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg);
   box-shadow: none !important;
 }
 
@@ -171,7 +169,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -181,27 +179,28 @@
   align-items: center;
   gap: 8px;
   color: var(--text-tertiary);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .info-cell-label svg {
-  color: #000000;
+  color: var(--blue-primary);
 }
 
 .info-cell-value {
-  color: var(--black-primary);
-  font-weight: 700;
+  color: var(--blue-deep);
+  font-weight: 600;
 }
 
 .info-cell-value:hover {
+  color: var(--blue-primary);
   text-decoration: underline;
 }
 
 /* Skills Categories */
 .skills-heading {
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: var(--black-primary);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--blue-deep);
   margin-bottom: 14px;
 }
 
@@ -212,30 +211,30 @@
 }
 
 .skill-cat-card {
-  padding: 16px 18px;
+  padding: 18px 20px;
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   box-shadow: none !important;
   transition: border-color var(--transition-fast);
 }
 
 .skill-cat-card:hover {
-  border-color: #000000;
+  border-color: var(--border-hover);
 }
 
 .skill-cat-header {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.9rem;
-  font-weight: 800;
-  color: var(--black-primary);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--blue-deep);
   margin-bottom: 12px;
 }
 
 .cat-icon {
-  color: #000000;
+  color: var(--blue-primary);
   font-size: 1rem;
 }
 
@@ -249,25 +248,25 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
+  padding: 6px 13px;
   border-radius: var(--radius-sm);
   background-color: var(--bg-surface-alt);
-  font-size: 0.8rem;
-  color: var(--black-primary);
-  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--blue-deep);
+  font-weight: 500;
   border: 1px solid var(--border-subtle);
   transition: all var(--transition-fast);
 }
 
 .skill-pill:hover {
-  background-color: #000000;
-  border-color: #000000;
+  background-color: var(--blue-primary);
+  border-color: var(--blue-primary);
   color: #ffffff;
 }
 
 .pill-check {
   font-size: 0.74rem;
-  color: var(--black-muted);
+  color: var(--blue-primary);
 }
 
 .skill-pill:hover .pill-check {

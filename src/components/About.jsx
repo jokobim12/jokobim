@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import {
   FaUser,
   FaEnvelope,
@@ -133,11 +134,25 @@ function About() {
                       <span className="cat-title">{cat.title}</span>
                     </div>
                     <div className="skill-cat-items">
-                      {cat.skills.map((skill) => (
-                        <span className="skill-pill" key={skill}>
+                      {cat.skills.map((skill, idx) => (
+                        <motion.span
+                          className="skill-pill"
+                          key={skill}
+                          initial={{ opacity: 0, scale: 0.88, y: 8 }}
+                          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                          viewport={{ once: true, amount: 0.3 }}
+                          whileHover={{ y: -3, scale: 1.06 }}
+                          whileTap={{ scale: 0.94 }}
+                          transition={{
+                            type: 'spring',
+                            stiffness: 400,
+                            damping: 17,
+                            delay: idx * 0.035,
+                          }}
+                        >
                           <FaCheckCircle className="pill-check" />
                           <span>{skill}</span>
-                        </span>
+                        </motion.span>
                       ))}
                     </div>
                   </div>

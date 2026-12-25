@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FaCode, FaPlay, FaCopy, FaCheck, FaTerminal, FaGithub, FaBook, FaUndo } from 'react-icons/fa';
+import { showToast } from './Toast';
 import './BanjarScript.css';
 
 const defaultHello = {
@@ -106,6 +107,7 @@ tulis("${loopData.pesanTuntas}");`;
     setTimeout(() => {
       setActiveOutput(getOutput(activeTab));
       setIsRunning(false);
+      showToast(`Program ${getFileName()} berhasil dijalankan!`);
     }, 280);
   };
 
@@ -130,6 +132,7 @@ tulis("${loopData.pesanTuntas}");`;
   const handleCopy = () => {
     navigator.clipboard.writeText(getRawCode(activeTab));
     setCopied(true);
+    showToast(`Kode ${getFileName()} disalin!`);
     setTimeout(() => setCopied(false), 2000);
   };
 

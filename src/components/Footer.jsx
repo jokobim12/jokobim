@@ -78,9 +78,9 @@ function Footer() {
                 </div>
 
                 <div className="footer-bottom font-mono">
-                    <span>&copy; {year} Joko Bimantaro (@jokobim12)</span>
+                    <span>&copy; {year} Joko Bimantaro </span>
                     <span className="dot-divider">•</span>
-                    <span>Built with React & GitHub Design System</span>
+                    <span>Built Love & Codeystem</span>
                 </div>
             </div>
         </footer>

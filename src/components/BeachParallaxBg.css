@@ -1,0 +1,151 @@
+.beach-parallax-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background-color: #eff6ff;
+}
+
+.parallax-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+/* Layer 1: Beach Background */
+.layer-beach {
+  z-index: 1;
+}
+
+.beach-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  display: block;
+  user-select: none;
+}
+
+/* Soft daylight veil: keeps Hero text crisp while showing vivid beach */
+.beach-readability-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    102deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.68) 46%,
+    rgba(239, 246, 255, 0.22) 100%
+  );
+}
+
+/* Layer 2: Tall Framing Palm Trees (Towering clearly above the grass) */
+.layer-trees {
+  z-index: 3;
+}
+
+.palm-tree {
+  position: absolute;
+  bottom: -95px;
+  height: 92%;
+  max-height: 700px;
+  width: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  filter: saturate(0.88) brightness(0.97);
+}
+
+.palm-tree-left {
+  left: -72px;
+  transform: scaleX(-1) rotate(-4deg);
+  opacity: 0.92;
+}
+
+.palm-tree-right {
+  right: -52px;
+  transform: rotate(-3deg);
+  opacity: 0.96;
+}
+
+/* Layer 3: Seamless Overlapping Lush Grass Foreground (Zero vertical cuts) */
+.layer-grass {
+  z-index: 4;
+}
+
+.grass-bank-row {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -115px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: max-content;
+}
+
+.grass-segment {
+  height: 270px;
+  width: auto;
+  flex-shrink: 0;
+  margin: 0 -64px;
+  display: block;
+  user-select: none;
+  filter: saturate(0.84) brightness(0.94);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 16%, #000000 84%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000000 16%, #000000 84%, transparent 100%);
+}
+
+.grass-flip {
+  transform: scaleX(-1);
+}
+
+/* Smooth Tall White Gradient Transition into About Section */
+.beach-bottom-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 155px;
+  z-index: 6;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.45) 45%,
+    rgba(255, 255, 255, 0.88) 78%,
+    #ffffff 100%
+  );
+}
+
+@media (max-width: 960px) {
+  .palm-tree {
+    height: 76%;
+    bottom: -95px;
+  }
+
+  .palm-tree-left {
+    left: -105px;
+    opacity: 0.7;
+  }
+
+  .palm-tree-right {
+    right: -95px;
+    opacity: 0.8;
+  }
+
+  .grass-bank-row {
+    bottom: -85px;
+  }
+
+  .grass-segment {
+    height: 185px;
+    margin: 0 -46px;
+  }
+
+  .beach-bottom-fade {
+    height: 115px;
+  }
+}

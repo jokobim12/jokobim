@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import MagneticButton from './MagneticButton';
 import {
   FaGamepad,
   FaDownload,
@@ -47,8 +49,14 @@ function NiskalaMasa() {
           </p>
         </div>
 
-        {/* 1. Apa itu Niskala Masa? (Image 1 style) */}
-        <div className="niskala-intro-card">
+        {/* 1. Apa itu Niskala Masa? */}
+        <motion.div
+          className="niskala-intro-card"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        >
           <div className="intro-grid">
             {/* Visual Cover Poster */}
             <div className="intro-poster-wrap">
@@ -102,19 +110,35 @@ function NiskalaMasa() {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        {/* 2. Gameplay Features Cards (Image 2 style: 01, 02, 03) */}
-        <div className="niskala-features-list">
-          {gameFeatures.map((feat) => (
-            <div className="feature-block-card" key={feat.number}>
-              <div className="feature-num-col font-mono">{feat.number}</div>
-              <div className="feature-body-col">
-                <h4 className="feature-card-title">{feat.title}</h4>
-                <p className="feature-card-desc">{feat.desc}</p>
-              </div>
-            </div>
-          ))}
+        {/* 2. Editorial Sticky Split Gameplay Features (01, 02, 03) */}
+        <div className="niskala-editorial-split">
+          <div className="niskala-sticky-col">
+            <span className="editorial-kicker font-mono">CORE GAMEPLAY</span>
+            <h3 className="editorial-split-title">Mekanik &amp; Pilihan Cerita</h3>
+            <p className="editorial-split-desc">
+              Setiap keputusan di tiap semester membentuk jalur cerita berbeda, dari manajemen energi hingga mini game akademik.
+            </p>
+          </div>
+          <div className="niskala-features-list">
+            {gameFeatures.map((feat, idx) => (
+              <motion.div
+                className="feature-block-card"
+                key={feat.number}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.38, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="feature-num-col font-mono">{feat.number}</div>
+                <div className="feature-body-col">
+                  <h4 className="feature-card-title">{feat.title}</h4>
+                  <p className="feature-card-desc">{feat.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
         {/* 3. System Requirements (Image 3 style) */}
@@ -186,20 +210,28 @@ function NiskalaMasa() {
 
         {/* 4. Action CTA Buttons */}
         <div className="niskala-action-cta">
-          <a
-            href="https://niskala-masa.vercel.app/"
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-primary cta-main-btn"
+          <MagneticButton>
+            <a
+              href="https://niskala-masa.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-primary cta-main-btn"
+            >
+              <FaDownload />
+              <span>Kunjungi Web &amp; Unduh Game</span>
+              <FaExternalLinkAlt className="cta-ext" />
+            </a>
+          </MagneticButton>
+          <motion.a
+            href="#prestasi"
+            className="btn btn-secondary cta-sub-btn"
+            whileHover={{ y: -2, scale: 1.03 }}
+            whileTap={{ scale: 0.94 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 18 }}
           >
-            <FaDownload />
-            <span>Kunjungi Web & Unduh Game</span>
-            <FaExternalLinkAlt className="cta-ext" />
-          </a>
-          <a href="#prestasi" className="btn btn-secondary cta-sub-btn">
             <FaTrophy />
             <span>Lihat Prestasi KMIPN 2026</span>
-          </a>
+          </motion.a>
         </div>
       </div>
     </section>

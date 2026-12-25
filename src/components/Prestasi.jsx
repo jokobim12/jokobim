@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaTrophy,
   FaMedal,
@@ -19,7 +20,7 @@ const achievements = [
     year: '2026',
     desc: 'Lolos sebagai Finalis Kejuaraan Nasional Mahasiswa Bidang Informatika dan Komputer (KMIPN) melalui karya game simulasi perkuliahan orisinal "Niskala Masa" oleh Tim Soto Banjar Politala.',
     icon: <FaTrophy />,
-    badgeColor: '#000000',
+    badgeColor: '#2563eb',
     image: '/KMIPN.png',
   },
   {
@@ -31,7 +32,7 @@ const achievements = [
     year: '2025',
     desc: 'Dianugerahi penghargaan proyek terbaik berkat dedikasi, kualitas arsitektur kode, dan implementasi sistem software handal di lingkungan Teaching Factory IT Politala.',
     icon: <FaMedal />,
-    badgeColor: '#000000',
+    badgeColor: '#2563eb',
     image: '/Best Project.png',
   },
   {
@@ -43,13 +44,22 @@ const achievements = [
     year: '2025',
     desc: 'Memperoleh sertifikat kompetensi resmi profesi Junior Web Developer yang membuktikan kecakapan standar industri dalam pemrograman web, basis data, dan implementasi aplikasi.',
     icon: <FaCertificate />,
-    badgeColor: '#000000',
+    badgeColor: '#2563eb',
     image: '/JWD.jpg',
   },
 ];
 
 function Prestasi() {
   const [selectedImage, setSelectedImage] = useState(null);
+
+  useEffect(() => {
+    if (!selectedImage) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedImage(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedImage]);
 
   return (
     <section className="prestasi section" id="prestasi">
@@ -69,8 +79,15 @@ function Prestasi() {
 
         {/* Accolade Cards Grid */}
         <div className="prestasi-grid">
-          {achievements.map((item) => (
-            <div className="accolade-card" key={item.id}>
+          {achievements.map((item, idx) => (
+            <motion.div
+              className="accolade-card"
+              key={item.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.36, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            >
               {/* Media Thumbnail with Lightbox trigger */}
               <div
                 className="accolade-thumb-box"
@@ -117,30 +134,48 @@ function Prestasi() {
                   </span>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
         {/* Certificate Modal / Lightbox */}
-        {selectedImage && (
-          <div className="lightbox-overlay" onClick={() => setSelectedImage(null)}>
-            <div className="lightbox-modal" onClick={(e) => e.stopPropagation()}>
-              <div className="lightbox-header">
-                <h4 className="lightbox-title">{selectedImage.title}</h4>
-                <button
-                  className="lightbox-close-btn"
-                  onClick={() => setSelectedImage(null)}
-                  aria-label="Tutup pratinjau"
-                >
-                  <FaTimes />
-                </button>
-              </div>
-              <div className="lightbox-img-wrapper">
-                <img src={selectedImage.src} alt={selectedImage.title} className="lightbox-img" />
-              </div>
-            </div>
-          </div>
-        )}
+        <AnimatePresence>
+          {selectedImage && (
+            <motion.div
+              className="lightbox-overlay"
+              data-lenis-prevent
+              onClick={() => setSelectedImage(null)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <motion.div
+                className="lightbox-modal"
+                onClick={(e) => e.stopPropagation()}
+                initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="lightbox-header">
+                  <h4 className="lightbox-title">{selectedImage.title}</h4>
+                  <button
+                    type="button"
+                    className="lightbox-close-btn"
+                    onClick={() => setSelectedImage(null)}
+                    aria-label="Tutup pratinjau"
+                  >
+                    <FaTimes />
+                  </button>
+                </div>
+                <div className="lightbox-img-wrapper">
+                  <img src={selectedImage.src} alt={selectedImage.title} className="lightbox-img" />
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

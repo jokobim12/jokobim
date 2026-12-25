@@ -37,7 +37,7 @@ const experience = [
         desc: 'Menjadi bagian dari mahasiswa magang smart kampus politala.',
     },
     {
-        date: '2026 - 2026',
+        date: '2025 - 2026',
         title: 'Software Developer - TEFA IT Politala',
         place: 'Politeknik Negeri Tanah Laut',
         desc: 'Membangun website dan aplikasi web untuk klien dari berbagai industri.',

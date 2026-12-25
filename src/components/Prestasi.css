@@ -13,18 +13,14 @@
   flex-direction: column;
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: none !important;
   transition: border-color var(--transition-fast);
 }
 
 .accolade-card:hover {
-  border-color: #000000;
-}
-
-.accolade-card:first-child {
-  border-top: 4px solid #000000;
+  border-color: var(--border-hover);
 }
 
 /* Thumbnail */
@@ -32,9 +28,10 @@
   position: relative;
   width: 100%;
   height: 210px;
-  background-color: #09090b;
+  background-color: #eff6ff;
   overflow: hidden;
   cursor: pointer;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .accolade-thumb-img {
@@ -47,7 +44,7 @@
 .accolade-thumb-overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: rgba(30, 58, 138, 0.52);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -63,33 +60,33 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 18px;
+  padding: 9px 18px;
   border-radius: var(--radius-sm);
-  background-color: #000000;
-  border: 1px solid #ffffff;
-  color: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 800;
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  color: var(--blue-primary);
+  font-size: 0.84rem;
+  font-weight: 700;
   box-shadow: none !important;
 }
 
 .accolade-year-chip {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 3px 8px;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
   border-radius: var(--radius-sm);
-  background-color: #000000;
-  border: 1px solid #ffffff;
+  background-color: var(--blue-primary);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   color: #ffffff;
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 700;
   box-shadow: none !important;
 }
 
 /* Card Body */
 .accolade-body {
-  padding: 20px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
@@ -103,16 +100,16 @@
 }
 
 .accolade-icon-badge {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-sm);
-  background-color: var(--bg-surface-alt);
+  background-color: var(--blue-subtle);
   border: 1px solid var(--border-subtle);
-  color: #000000 !important;
+  color: var(--blue-primary) !important;
   flex-shrink: 0;
 }
 
@@ -123,37 +120,37 @@
 
 .accolade-cat {
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--black-muted);
+  letter-spacing: 0.04em;
+  color: var(--blue-primary);
 }
 
 .accolade-organizer {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--text-tertiary);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .accolade-title {
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: var(--black-primary);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--blue-deep);
   line-height: 1.25;
   margin-bottom: 4px;
 }
 
 .accolade-sub {
-  font-size: 0.84rem;
-  color: var(--black-muted);
-  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--blue-primary);
+  font-weight: 600;
   margin-bottom: 10px;
 }
 
 .accolade-desc {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.62;
   margin-bottom: 16px;
   flex-grow: 1;
 }
@@ -170,21 +167,21 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.76rem;
-  font-weight: 800;
-  color: var(--black-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--blue-primary);
 }
 
 .verified-ic {
-  font-size: 0.82rem;
-  color: var(--black-primary);
+  font-size: 0.84rem;
+  color: var(--blue-primary);
 }
 
 /* Lightbox Modal */
 .lightbox-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.85);
+  background-color: rgba(23, 37, 84, 0.72);
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -194,8 +191,8 @@
 
 .lightbox-modal {
   background-color: #ffffff;
-  border: 1px solid #000000;
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
   max-width: 850px;
   width: 100%;
   max-height: 90vh;
@@ -209,44 +206,53 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 18px;
-  border-bottom: 1px solid #000000;
-  background-color: #000000;
-  color: #ffffff;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: #ffffff;
+  color: var(--blue-deep);
 }
 
 .lightbox-title {
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--blue-deep);
 }
 
 .lightbox-close-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-sm);
-  color: #000000;
-  background-color: #ffffff;
+  color: var(--blue-primary);
+  background-color: var(--blue-subtle);
+  border: 1px solid var(--border-subtle);
   cursor: pointer;
   font-size: 1rem;
+  transition: all var(--transition-fast);
+}
+
+.lightbox-close-btn:hover {
+  background-color: var(--blue-primary);
+  color: #ffffff;
+  border-color: var(--blue-primary);
 }
 
 .lightbox-img-wrapper {
-  padding: 16px;
+  padding: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: auto;
-  background-color: #000000;
+  background-color: var(--bg-surface-alt);
 }
 
 .lightbox-img {
   max-width: 100%;
-  max-height: calc(90vh - 90px);
+  max-height: calc(90vh - 96px);
   object-fit: contain;
+  border-radius: var(--radius-md);
 }
 
 @media (max-width: 768px) {
@@ -258,6 +264,6 @@
     height: 180px;
   }
   .accolade-body {
-    padding: 16px;
+    padding: 18px;
   }
 }
